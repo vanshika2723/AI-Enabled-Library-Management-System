@@ -1,10 +1,7 @@
 
 import { useState } from "react";
-<<<<<<< HEAD
-=======
 import api from "../utils/api";
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
 import {
   Brain,
   Sparkles,
@@ -16,13 +13,6 @@ import {
   Library,
 } from "lucide-react";
 
-<<<<<<< HEAD
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:5000/api";
-
-=======
->>>>>>> 5eb3b40 (Add Vercel configuration)
 export default function PersonalizedRecommendations() {
   const [interests, setInterests] = useState("");
   const [recommendations, setRecommendations] = useState([]);
@@ -31,10 +21,7 @@ export default function PersonalizedRecommendations() {
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
 
-<<<<<<< HEAD
-=======
   // GET PERSONALIZED RECOMMENDATIONS
->>>>>>> 5eb3b40 (Add Vercel configuration)
   const getRecommendations = async (e) => {
     e.preventDefault();
 
@@ -50,25 +37,6 @@ export default function PersonalizedRecommendations() {
       setRecommendations([]);
       setAiResponse("");
 
-<<<<<<< HEAD
-      const response = await fetch(
-        `${API_URL}/ai/personalized-recommendations`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            interests: interests.trim(),
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-=======
-      // Centralized API helper (Render backend)
       const data = await api("/ai/personalized-recommendations", {
         method: "POST",
         body: JSON.stringify({
@@ -77,7 +45,6 @@ export default function PersonalizedRecommendations() {
       });
 
       if (!data.success) {
->>>>>>> 5eb3b40 (Add Vercel configuration)
         throw new Error(
           data.message || "Unable to fetch recommendations."
         );
@@ -86,11 +53,8 @@ export default function PersonalizedRecommendations() {
       setRecommendations(data.recommendations || []);
       setAiResponse(data.response || "");
     } catch (err) {
-<<<<<<< HEAD
-=======
       console.error("PERSONALIZED RECOMMENDATIONS ERROR:", err);
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
       setError(
         err.message || "Something went wrong. Please try again."
       );
@@ -103,11 +67,7 @@ export default function PersonalizedRecommendations() {
     <div className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
 
-<<<<<<< HEAD
-        {/* Header */}
-=======
         {/* HEADER */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-violet-600">
@@ -130,19 +90,11 @@ export default function PersonalizedRecommendations() {
           </div>
         </div>
 
-<<<<<<< HEAD
-        {/* Search Section */}
-=======
         {/* SEARCH SECTION */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         <div className="overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-sm">
           <div className="bg-gradient-to-r from-violet-600 to-indigo-700 p-6 text-white sm:p-8">
             <div className="mb-3 flex items-center gap-2">
               <Sparkles size={20} />
-<<<<<<< HEAD
-=======
-
->>>>>>> 5eb3b40 (Add Vercel configuration)
               <span className="text-sm font-semibold">
                 Personalized Book Finder
               </span>
@@ -159,15 +111,11 @@ export default function PersonalizedRecommendations() {
             </p>
           </div>
 
-<<<<<<< HEAD
-          <form onSubmit={getRecommendations} className="space-y-5 p-5 sm:p-8">
-=======
           <form
             onSubmit={getRecommendations}
             className="space-y-5 p-5 sm:p-8"
           >
             {/* INTEREST INPUT */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
             <div>
               <label
                 htmlFor="interests"
@@ -185,14 +133,10 @@ export default function PersonalizedRecommendations() {
                 <textarea
                   id="interests"
                   value={interests}
-<<<<<<< HEAD
-                  onChange={(e) => setInterests(e.target.value)}
-=======
                   onChange={(e) => {
                     setInterests(e.target.value);
                     setError("");
                   }}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                   placeholder="Example: Python programming, Artificial Intelligence, Web Development..."
                   maxLength={300}
                   rows={3}
@@ -202,19 +146,11 @@ export default function PersonalizedRecommendations() {
 
               <div className="mt-2 flex justify-between text-xs text-slate-400">
                 <span>Describe your learning interests.</span>
-<<<<<<< HEAD
-=======
-
->>>>>>> 5eb3b40 (Add Vercel configuration)
                 <span>{interests.length}/300</span>
               </div>
             </div>
 
-<<<<<<< HEAD
-            {/* Suggested Interests */}
-=======
             {/* SUGGESTED INTERESTS */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
             <div>
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Try these interests
@@ -231,14 +167,10 @@ export default function PersonalizedRecommendations() {
                   <button
                     key={interest}
                     type="button"
-<<<<<<< HEAD
-                    onClick={() => setInterests(interest)}
-=======
                     onClick={() => {
                       setInterests(interest);
                       setError("");
                     }}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                     className="rounded-full border border-violet-100 bg-violet-50 px-3 py-2 text-xs font-medium text-violet-700 transition hover:border-violet-300 hover:bg-violet-100"
                   >
                     + {interest}
@@ -247,29 +179,15 @@ export default function PersonalizedRecommendations() {
               </div>
             </div>
 
-<<<<<<< HEAD
-            {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-600">
-                <AlertCircle size={18} className="mt-0.5 shrink-0" />
-                {error}
-              </div>
-            )}
-
-=======
             {/* ERROR */}
             {error && (
               <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-600">
-                <AlertCircle
-                  size={18}
-                  className="mt-0.5 shrink-0"
-                />
-
+                <AlertCircle size={18} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {/* SUBMIT */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
             <button
               type="submit"
               disabled={loading || !interests.trim()}
@@ -277,14 +195,7 @@ export default function PersonalizedRecommendations() {
             >
               {loading ? (
                 <>
-<<<<<<< HEAD
                   <LoaderCircle size={18} className="animate-spin" />
-=======
-                  <LoaderCircle
-                    size={18}
-                    className="animate-spin"
-                  />
->>>>>>> 5eb3b40 (Add Vercel configuration)
                   Finding Your Books...
                 </>
               ) : (
@@ -297,39 +208,25 @@ export default function PersonalizedRecommendations() {
           </form>
         </div>
 
-<<<<<<< HEAD
-        {/* Loading */}
-=======
         {/* LOADING */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         {loading && (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-12 text-center">
             <LoaderCircle
               size={38}
               className="animate-spin text-violet-600"
             />
-<<<<<<< HEAD
-            <h3 className="mt-4 font-semibold text-slate-800">
-              AI is finding your books...
-            </h3>
-=======
 
             <h3 className="mt-4 font-semibold text-slate-800">
               AI is finding your books...
             </h3>
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
             <p className="mt-2 text-sm text-slate-500">
               Searching library records and generating suggestions.
             </p>
           </div>
         )}
 
-<<<<<<< HEAD
-        {/* AI Response */}
-=======
         {/* AI RESPONSE */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         {!loading && aiResponse && (
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm sm:p-6">
             <div className="mb-4 flex items-center gap-3">
@@ -341,10 +238,7 @@ export default function PersonalizedRecommendations() {
                 <h3 className="font-bold text-slate-900">
                   Gemini AI Insights
                 </h3>
-<<<<<<< HEAD
-=======
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
                 <p className="text-xs text-slate-400">
                   Personalized explanation
                 </p>
@@ -357,11 +251,7 @@ export default function PersonalizedRecommendations() {
           </div>
         )}
 
-<<<<<<< HEAD
-        {/* Recommendation Cards */}
-=======
         {/* RECOMMENDATION CARDS */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         {!loading && recommendations.length > 0 && (
           <section>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -369,10 +259,7 @@ export default function PersonalizedRecommendations() {
                 <h2 className="text-xl font-bold text-slate-900">
                   Recommended For You
                 </h2>
-<<<<<<< HEAD
-=======
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
                 <p className="mt-1 text-sm text-slate-500">
                   Books matched with your interests.
                 </p>
@@ -386,30 +273,19 @@ export default function PersonalizedRecommendations() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {recommendations.map((book) => (
                 <div
-<<<<<<< HEAD
-                  key={book._id}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                >
-=======
                   key={book._id || book.isbn || book.title}
                   className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   {/* BOOK COVER */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                   <div className="flex h-44 items-center justify-center bg-gradient-to-br from-violet-100 via-indigo-50 to-slate-100">
                     {book.coverImage ? (
                       <img
                         src={book.coverImage}
-<<<<<<< HEAD
-                        alt={book.title}
-                        className="h-full w-full object-contain p-4"
-=======
                         alt={book.title || "Book cover"}
                         className="h-full w-full object-contain p-4"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
                         }}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                       />
                     ) : (
                       <BookOpen
@@ -419,10 +295,7 @@ export default function PersonalizedRecommendations() {
                     )}
                   </div>
 
-<<<<<<< HEAD
-=======
                   {/* BOOK DETAILS */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                   <div className="space-y-3 p-5">
                     <span className="inline-block rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
                       {book.category || "General"}
@@ -441,18 +314,12 @@ export default function PersonalizedRecommendations() {
                         "Explore this book from your library collection."}
                     </p>
 
-<<<<<<< HEAD
-=======
                     {/* AVAILABILITY */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
                     <div className="flex items-center justify-between border-t border-slate-100 pt-4">
                       <div>
                         <p className="text-xs text-slate-400">
                           Available Copies
                         </p>
-<<<<<<< HEAD
-                        <p className="mt-1 text-sm font-bold text-emerald-600">
-=======
 
                         <p
                           className={`mt-1 text-sm font-bold ${
@@ -461,7 +328,6 @@ export default function PersonalizedRecommendations() {
                               : "text-rose-600"
                           }`}
                         >
->>>>>>> 5eb3b40 (Add Vercel configuration)
                           {book.availableCopies ?? 0}
                         </p>
                       </div>
@@ -470,10 +336,7 @@ export default function PersonalizedRecommendations() {
                         <p className="text-xs text-slate-400">
                           Published
                         </p>
-<<<<<<< HEAD
-=======
 
->>>>>>> 5eb3b40 (Add Vercel configuration)
                         <p className="mt-1 text-sm font-semibold text-slate-700">
                           {book.publishedYear || "N/A"}
                         </p>
@@ -486,40 +349,6 @@ export default function PersonalizedRecommendations() {
           </section>
         )}
 
-<<<<<<< HEAD
-        {/* Empty State */}
-        {!loading && searched && recommendations.length === 0 && !error && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <Library
-              size={45}
-              className="mx-auto text-slate-300"
-            />
-
-            <h3 className="mt-4 text-lg font-bold text-slate-800">
-              No Matching Books Found
-            </h3>
-
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-              We couldn't find books matching your interests.
-              Try searching for another subject.
-            </p>
-
-            <button
-              onClick={() => {
-                setInterests("");
-                setSearched(false);
-                setAiResponse("");
-              }}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-700"
-            >
-              <RefreshCw size={16} />
-              Try Another Interest
-            </button>
-          </div>
-        )}
-
-        {/* Initial State */}
-=======
         {/* EMPTY RESULTS */}
         {!loading &&
           searched &&
@@ -557,7 +386,6 @@ export default function PersonalizedRecommendations() {
           )}
 
         {/* INITIAL STATE */}
->>>>>>> 5eb3b40 (Add Vercel configuration)
         {!searched && !loading && (
           <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
@@ -574,6 +402,7 @@ export default function PersonalizedRecommendations() {
             </p>
           </div>
         )}
+
       </div>
     </div>
   );
