@@ -1,26 +1,31 @@
 
-const  API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:5000/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://ai-enabled-library-management-system.onrender.com/api";
 
 const api = async (endpoint, options = {}) => {
   const token = localStorage.getItem("smartlib_token");
 
-  const config = {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
+  const headers = {
+    "Content-Type": "application/json",
+    ...options.headers,
   };
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers,
+  });
 
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.message || "Something went wrong with the API");
+    throw new Error(
+      data.message || data.error || "Something went wrong"
+    );
   }
 
   return data;
