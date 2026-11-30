@@ -1,55 +1,265 @@
-# AI-Enabled Library Management System
 
-A smart web-based library management application designed to simplify library operations.
+# 📚 SmartLib AI – AI-Enabled Library Management System
 
-## Project Structure
+A modern, AI-powered Library Management System built using the MERN stack to simplify library operations, automate book management, manage student activities, and provide intelligent book recommendations.
 
-- frontend: React application
-- backend: Node.js and Express API
-- docs: Project documentation
+## 🚀 Project Overview
 
-## Technology Stack
+SmartLib AI is a full-stack web application designed to digitize traditional library management operations.
 
+It provides separate experiences for administrators and students, with features such as book management, borrowing, reservations, returns, notifications, and AI-powered assistance.
+
+## 🛠️ Technology Stack
+
+### Frontend
 - React.js
+- React Router DOM
+- JavaScript
+- HTML5
+- CSS3
+- Lucide React
+
+### Backend
 - Node.js
 - Express.js
+- REST API
+- JWT Authentication
+
+### Database
 - MongoDB
-- AI Integration
+- Mongoose
 
-## Development Progress
+### AI Integration
+- Google Gemini API
+- AI Book Recommendations
+- AI Library Assistant
 
-- Day 1: Development environment setup
-- Day 2: Git and GitHub practice
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- Postman
+- MongoDB Atlas
+- npm
 
-## Git and GitHub
+## 📂 Project Structure
 
-This project uses Git for version control and GitHub for remote repository hosting.
+```text
+AI-Enabled-Library-Management-System/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── utils/
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+├── docs/
+│   ├── PROJECT_ARCHITECTURE.md
+│   └── PROJECT_REQUIREMENTS.md
+│
+├── .gitignore
+└── README.md
+```
 
-## Project Architecture
+## ✨ Key Features
 
-The project follows a modular full-stack architecture.
+### 🔐 Authentication & Authorization
+- User registration and login.
+- JWT-based authentication.
+- Protected routes.
+- Role-based access for Admin and Students.
 
-Detailed project modules, folder responsibilities, workflow and the Mermaid architecture diagram are documented here:
+### 👨‍💼 Admin Dashboard
+- Overview of library activities.
+- Manage books and students.
+- Manage book categories.
+- Monitor borrowing and return activities.
+- Manage reservations.
+- View reports and library statistics.
 
-- [Project Architecture Documentation](docs/PROJECT_ARCHITECTURE.md)
+### 📖 Book Management
+- Add new books.
+- Update book information.
+- Delete books.
+- View available books.
+- Search and browse books.
+- Organize books by categories.
 
-## Day 3 - Project Organization
+### 👨‍🎓 Student Dashboard
+- Student-specific dashboard.
+- Browse available books.
+- View borrowed books.
+- Track reservations.
+- Access personalized book recommendations.
 
-- Organized frontend source folders.
-- Organized backend source folders.
-- Added project architecture and module documentation.
-- Prepared the initial system workflow diagram.
+### 📚 Borrowing & Returns
+- Manage book borrowing records.
+- Track borrowed books.
+- Manage book returns.
+- Monitor overdue books.
+- Maintain borrowing history.
 
-## Day 4 - Project Requirements and Development Planning
+### 📅 Reservation Management
+- Reserve available books.
+- View reservation status.
+- Manage student reservations.
+- Admin reservation management.
 
-The project requirements document defines the planned functional and non-functional requirements, user requirements, features, modules, development priorities and implementation tasks.
+### 🤖 AI-Powered Features
+- AI Library Assistant.
+- AI-based book recommendations.
+- Personalized recommendations.
+- Intelligent book discovery.
+- Gemini API integration.
 
-- [Project Requirements Documentation](docs/PROJECT_REQUIREMENTS.md)
+### 🔔 Notifications & Reports
+- Library notification management.
+- Borrowing and reservation updates.
+- Library activity reports.
+- Administrative monitoring.
 
-### Day 4 Deliverables
+## 🏗️ Project Architecture
 
-- Identified functional and non-functional requirements.
-- Documented user requirements and expected features.
-- Divided the application into logical modules.
-- Prioritized features as Must Have, Should Have and Could Have.
-- Prepared a development task list and module dependencies.
+The application follows a modular MERN stack architecture.
+
+- **Frontend:** React handles the user interface and client-side navigation.
+- **Backend:** Express.js provides REST APIs and application logic.
+- **Database:** MongoDB stores users, books, categories, reservations and other library records.
+- **Authentication:** JWT protects secured routes and user operations.
+- **AI Integration:** Google Gemini API supports intelligent library assistance and recommendations.
+
+Detailed architecture and workflow:
+
+📄 [Project Architecture Documentation](docs/PROJECT_ARCHITECTURE.md)
+
+## 📋 Project Requirements
+
+The requirements document includes functional and non-functional requirements, user requirements, modules, feature priorities and development tasks.
+
+📄 [Project Requirements Documentation](docs/PROJECT_REQUIREMENTS.md)
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/vanshika2723/AI-Enabled-Library-Management-System.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd AI-Enabled-Library-Management-System
+```
+
+### 3. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend folder and configure your environment variables.
+
+Example:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 4. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a frontend `.env` file if required:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+## 🔒 Environment Variables
+
+Never upload actual API keys, database credentials, JWT secrets, or `.env` files to GitHub.
+
+Use `.env.example` files containing placeholder values for documentation.
+
+## 📈 Development Progress
+
+- Day 1: Development environment setup.
+- Day 2: Git and GitHub practice.
+- Day 3: Project organization and architecture planning.
+- Day 4: Project requirements and development planning.
+- Day 5 onwards: Full-stack application development.
+- Backend API and database integration.
+- Authentication and role-based access.
+- Book and category management.
+- Borrowing, returns and reservations.
+- AI assistant and recommendation integration.
+- Frontend dashboard and user interface development.
+
+## 🧪 Testing
+
+The application can be tested using:
+
+- Postman for backend API testing.
+- Browser testing for frontend functionality.
+- MongoDB Atlas for database verification.
+- Authentication and role-based access testing.
+- Manual testing of library workflows.
+
+## 🔮 Future Enhancements
+
+- QR code-based book identification.
+- Advanced analytics dashboard.
+- Email and real-time notifications.
+- AI-powered search improvements.
+- Book availability prediction.
+- Cloud deployment and performance optimization.
+
+## 👩‍💻 Developer
+
+**Vanshika Khandelwal**
+
+- GitHub: [vanshika2723](https://github.com/vanshika2723)
+- LinkedIn: [Vanshika Khandelwal](https://linkedin.com/in/vanshika-khandelwal27)
+
+## 📄 License
+
+This project is developed for educational and practical learning purposes.
