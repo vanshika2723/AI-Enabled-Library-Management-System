@@ -37,6 +37,7 @@ export default function PersonalizedRecommendations() {
       setRecommendations([]);
       setAiResponse("");
 
+      // Centralized API helper (Render backend)
       const data = await api("/ai/personalized-recommendations", {
         method: "POST",
         body: JSON.stringify({
@@ -95,6 +96,7 @@ export default function PersonalizedRecommendations() {
           <div className="bg-gradient-to-r from-violet-600 to-indigo-700 p-6 text-white sm:p-8">
             <div className="mb-3 flex items-center gap-2">
               <Sparkles size={20} />
+
               <span className="text-sm font-semibold">
                 Personalized Book Finder
               </span>
@@ -146,6 +148,7 @@ export default function PersonalizedRecommendations() {
 
               <div className="mt-2 flex justify-between text-xs text-slate-400">
                 <span>Describe your learning interests.</span>
+
                 <span>{interests.length}/300</span>
               </div>
             </div>
@@ -182,7 +185,11 @@ export default function PersonalizedRecommendations() {
             {/* ERROR */}
             {error && (
               <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-600">
-                <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                <AlertCircle
+                  size={18}
+                  className="mt-0.5 shrink-0"
+                />
+
                 <span>{error}</span>
               </div>
             )}
@@ -195,7 +202,10 @@ export default function PersonalizedRecommendations() {
             >
               {loading ? (
                 <>
-                  <LoaderCircle size={18} className="animate-spin" />
+                  <LoaderCircle
+                    size={18}
+                    className="animate-spin"
+                  />
                   Finding Your Books...
                 </>
               ) : (
@@ -402,7 +412,6 @@ export default function PersonalizedRecommendations() {
             </p>
           </div>
         )}
-
       </div>
     </div>
   );
