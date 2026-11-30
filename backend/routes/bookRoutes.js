@@ -7,30 +7,22 @@ const {
   getBooks,
   getBookById,
   updateBook,
-  deleteBook
+  deleteBook,
 } = require("../controllers/bookController");
 
 const {
   protect,
-  adminOnly
+  adminOnly,
 } = require("../middleware/authMiddleware");
 
-// All book management routes require Admin authentication
-router.use(protect, adminOnly);
-
-// Add Book
-router.post("/", addBook);
-
-// Get All Books
+// PUBLIC ROUTES
+// Anyone can explore and search books without login
 router.get("/", getBooks);
-
-// Get Single Book
 router.get("/:id", getBookById);
 
-// Update Book
-router.put("/:id", updateBook);
-
-// Delete Book
-router.delete("/:id", deleteBook);
+// ADMIN ONLY ROUTES
+router.post("/", protect, adminOnly, addBook);
+router.put("/:id", protect, adminOnly, updateBook);
+router.delete("/:id", protect, adminOnly, deleteBook);
 
 module.exports = router;

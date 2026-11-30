@@ -1,4 +1,4 @@
-
+const Notification = require("../models/Notification");
 const Borrow = require("../models/Borrow");
 const Book = require("../models/Book");
 
@@ -68,40 +68,84 @@ const issueBook = async (req, res) => {
     const populatedBorrow = await Borrow.findById(borrow._id)
       .populate("student", "name email studentId")
       .populate("book", "title author isbn");
-
+// Notify student about issued book
+try {
+  await Notification.create({
+    recipient: student._id,
+    title: "Book Issued Successfully",
+    message: `The book "${book.title}" has been issued to you. Please return it by ${due.toLocaleDateString()}.`,
+    type: "success",
+    link: "/my-borrowed-books",
+  });
+} catch (notificationError) {
+  console.error("ISSUE NOTIFICATION ERROR:", notificationError);
+}
     res.status(201).json({
       message: "Book issued successfully",
       borrow: populatedBorrow
     });
-  } catch (error) {
-    res.status(500).json({
+    } catch (error) {
+    console.error("ISSUE BOOK ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
       message: "Failed to issue book",
-      error: error.message
+      error: error.message,
     });
   }
 };
 // @desc    Update overdue book statuses
 // @access  Admin
+
 const updateOverdueStatuses = async () => {
   try {
+    const overdueBorrows = await Borrow.find({
+      status: "Issued",
+      dueDate: { $lt: new Date() },
+    }).populate("book", "title");
+
+    if (overdueBorrows.length === 0) {
+      return 0;
+    }
+
     const result = await Borrow.updateMany(
       {
+        _id: { $in: overdueBorrows.map((borrow) => borrow._id) },
         status: "Issued",
-        dueDate: { $lt: new Date() }
       },
       {
-        $set: { status: "Overdue" }
+        $set: { status: "Overdue" },
       }
     );
 
+    // Notify students about overdue books
+    try {
+      const notifications = overdueBorrows.map((borrow) => ({
+        recipient: borrow.student,
+        title: "Book Overdue Alert",
+        message: `Your borrowed book "${borrow.book?.title || "Book"}" is overdue. Please return it as soon as possible.`,
+        type: "overdue",
+        link: "/my-borrowed-books",
+      }));
+
+      if (notifications.length > 0) {
+        await Notification.insertMany(notifications);
+      }
+    } catch (notificationError) {
+      console.error("OVERDUE NOTIFICATION ERROR:", notificationError);
+    }
+
     return result.modifiedCount;
   } catch (error) {
+    console.error("UPDATE OVERDUE ERROR:", error);
     throw error;
   }
 };
+
 // @desc    Return a borrowed book
 // @route   PUT /api/borrows/return/:borrowId
 // @access  Admin
+
 const returnBook = async (req, res) => {
   try {
     const { borrowId } = req.params;
@@ -110,12 +154,21 @@ const returnBook = async (req, res) => {
 
     if (!borrow) {
       return res.status(404).json({
+        success: false,
         message: "Borrow record not found"
+      });
+    }
+
+    if (!borrow.student) {
+      return res.status(400).json({
+        success: false,
+        message: "Student reference missing in this borrow record. Please repair the record."
       });
     }
 
     if (borrow.status === "Returned") {
       return res.status(400).json({
+        success: false,
         message: "This book has already been returned"
       });
     }
@@ -124,46 +177,70 @@ const returnBook = async (req, res) => {
 
     if (!book) {
       return res.status(404).json({
+        success: false,
         message: "Book not found"
       });
     }
-const today = new Date();
-const dueDate = new Date(borrow.dueDate);
 
-today.setHours(0, 0, 0, 0);
-dueDate.setHours(0, 0, 0, 0);
+    const today = new Date();
+    const dueDate = new Date(borrow.dueDate);
 
-const lateDays = Math.max(
-  0,
-  Math.ceil((today - dueDate) / (1000 * 60 * 60 * 24))
-);
+    today.setHours(0, 0, 0, 0);
+    dueDate.setHours(0, 0, 0, 0);
 
-borrow.fineAmount = lateDays * 5;
+    const lateDays = Math.max(
+      0,
+      Math.ceil(
+        (today - dueDate) / (1000 * 60 * 60 * 24)
+      )
+    );
+
+    borrow.fineAmount = lateDays * 5;
     borrow.status = "Returned";
- borrow.returnDate = today;
+    borrow.returnDate = today;
 
     await borrow.save();
-if (book.availableCopies < book.totalCopies) {
-  book.availableCopies += 1;
+
+    // Notify student about returned book
+try {
+  await Notification.create({
+    recipient: borrow.student,
+    title: "Book Returned Successfully",
+    message: `Your book "${book.title}" has been returned successfully. Fine amount: ₹${borrow.fineAmount}.`,
+    type: "success",
+    link: "/my-borrowed-books",
+  });
+} catch (notificationError) {
+  console.error("RETURN NOTIFICATION ERROR:", notificationError);
 }
 
-await book.save();
+    if (book.availableCopies < book.totalCopies) {
+      book.availableCopies += 1;
+    }
+
+    await book.save();
 
     const updatedBorrow = await Borrow.findById(borrow._id)
       .populate("student", "name email studentId")
       .populate("book", "title author isbn");
 
-    res.status(200).json({
+    return res.status(200).json({
+      success: true,
       message: "Book returned successfully",
       borrow: updatedBorrow
     });
+
   } catch (error) {
-    res.status(500).json({
+    console.error("RETURN BOOK ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
       message: "Failed to return book",
       error: error.message
     });
   }
 };
+
 // @desc    Get all borrow records
 // @route   GET /api/borrows
 // @access  Admin
@@ -204,9 +281,11 @@ const getAllBorrows = async (req, res) => {
         filter.issueDate.$gte = new Date(startDate);
       }
 
-      if (endDate) {
-        filter.issueDate.$lte = new Date(endDate);
-              }
+   if (endDate) {
+  const end = new Date(endDate);
+  end.setHours(23, 59, 59, 999);
+  filter.issueDate.$lte = end;
+}
     }
 
     const pageNumber = Math.max(1, parseInt(page) || 1);
